@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE MIDNIGHT GLITCH</title>
+    <!-- 🔍 PETUNJUK TERSEMBUNYI DI BAWAH INI! -->
+    <meta name="CLUE_LOKASI_1"
+        content="RIDDLE: Wajahmu muncul di pintuku. Bajumu tersimpan di perutku. Berkacalah, lalu temukan aku!">
+
+    <style>
+        /* TEMA BOM / HACKER */
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Consolas', 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .window {
+            width: 90%;
+            max-width: 650px;
+            border: 4px solid #333;
+            background: #111;
+            padding: 20px;
+            box-shadow: 0 0 50px rgba(0, 255, 0, 0.1);
+            position: relative;
+            text-align: center;
+        }
+
+        /* LAYAR STATUS */
+        .screen-display {
+            background: #000;
+            border: 2px solid #555;
+            color: #0f0;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 150px;
+            font-size: 1.1em;
+            text-align: left;
+            overflow-y: auto;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* TOMBOL UMUM */
+        .btn {
+            background: #004400;
+            border: 1px solid #0f0;
+            color: #0f0;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            width: 100%;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .btn:hover {
+            background: #006600;
+        }
+
+        /* INPUT CODE */
+        .code-input {
+            background: #000;
+            border: none;
+            border-bottom: 2px solid #0f0;
+            color: #fff;
+            width: 100%;
+            margin-top: 10px;
+            font-size: 1.2em;
+            outline: none;
+            font-family: inherit;
+        }
+
+        /* Efek Kursor Berkedip */
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background-color: #00ff00;
+            animation: blink 1s infinite;
+            vertical-align: bottom;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Teks Hint */
+        .hint-text {
+            color: #ffff00;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* --- LEVEL 3: BOMB CONTROLS --- */
+        .bomb-panel {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: #222;
+            padding: 20px;
+            border: 1px solid #444;
+            margin-top: 10px;
+        }
+
+        .switch-container {
+            text-align: center;
+        }
+
+        /* TOGGLE SWITCH CSS */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+            margin: 10px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #555;
+            transition: .4s;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+        }
+
+        input:checked+.slider {
+            background-color: #2196F3;
+        }
+
+        input:focus+.slider {
+            box-shadow: 0 0 1px #2196F3;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+
+        .variable-label {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .state-label {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.8em;
+            color: #aaa;
+        }
+
+        /* COUNTDOWN & PROGRESS */
+        #timer {
+            font-size: 2em;
+            color: red;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .sequence-indicator {
+            color: yellow;
+            margin-bottom: 5px;
+        }
+
+        /* ANIMASI ERROR */
+        @keyframes shake {
+            0% {
+                transform: translate(1px, 1px) rotate(0deg);
+            }
+
+            10% {
+                transform: translate(-1px, -2px) rotate(-1deg);
+            }
+
+            20% {
+                transform: translate(-3px, 0px) rotate(1deg);
+            }
+
+            30% {
+                transform: translate(3px, 2px) rotate(0deg);
+            }
+
+            40% {
+                transform: translate(1px, -1px) rotate(1deg);
+            }
+
+            50% {
+                transform: translate(-1px, 2px) rotate(-1deg);
+            }
+
+            60% {
+                transform: translate(-3px, 1px) rotate(0deg);
+            }
+
+            70% {
+                transform: translate(3px, 1px) rotate(-1deg);
+            }
+
+            80% {
+                transform: translate(-1px, -1px) rotate(1deg);
+            }
+
+            90% {
+                transform: translate(1px, 2px) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(1px, -2px) rotate(-1deg);
+            }
+        }
+
+        .shake-screen {
+            animation: shake 0.5s;
+            border-color: red;
+        }
+
+        /* ANIMASI PETASAN/CONFETTI */
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .firework {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: firework-rise 1s ease-out forwards, firework-fade 0.5s ease-out 1s forwards;
+        }
+
+        .spark {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: spark-explode 1s ease-out forwards;
+        }
+
+        @keyframes firework-rise {
+            0% {
+                transform: translateY(100vh) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(30vh) scale(0.5);
+                opacity: 1;
+            }
+        }
+
+        @keyframes firework-fade {
+            0% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes spark-explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: confetti-fall linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="window">
+        <div
+            style="display:flex; justify-content:space-between; border-bottom:1px solid #333; padding-bottom:10px; margin-bottom:10px;">
+            <span>DEFUSAL_KIT_V1.0</span>
+            <span id="status-text">SYSTEM LOCKED</span>
+        </div>
+
+        <!-- ==================== LEVEL 1: CARI CLUE ==================== -->
+        <div id="level-1">
+            <div class="screen-display" id="console-output">
+                > INITIALIZING SYSTEM...<br>
+                > ERROR: BOMB ARMED! 💣<br>
+                > LOKASI PETUNJUK: TIDAK DIKETAHUI.<br>
+                > MENUNGGU INPUT...<br>
+                <br>
+                <span id="typewriter-text"></span><span class="cursor"></span>
+            </div>
+            <button class="btn" onclick="showHint()">🔍 CARI PETUNJUK</button>
+            <div id="hint-area" class="hint-text"></div>
+            <div id="level1-input" class="hidden" style="margin-top:15px;">
+                <input type="text" id="input-l1" class="code-input" placeholder="Tulis jawaban riddle di sini..."
+                    autocomplete="off">
+                <button class="btn" onclick="checkLevel1()">✅ CEK JAWABAN</button>
+                <div id="feedback-l1" style="margin-top:10px; font-size:0.9em;"></div>
+            </div>
+        </div>
+
+        <!-- ==================== LEVEL 2: PARSEINT ==================== -->
+        <div id="level-2" class="hidden">
+            <div class="screen-display" id="display-l2">
+                > LEVEL 2: KOMPUTER BINGUNG! 🤖<br><br>
+                > <span style="color:yellow">📝 LIHAT MASALAHNYA:</span><br>
+                > a = <span style="color:#ce9178">"1"</span> → ini <b>TULISAN</b> angka satu (ada tanda kutip)<br>
+                > b = <span style="color:#b5cea8">1</span> → ini <b>ANGKA</b> satu beneran<br><br>
+                > <span style="color:red">❌ SEKARANG:</span> <span style="color:#ce9178">"1"</span> + <span
+                    style="color:#b5cea8">1</span> = <span style="color:#ce9178">"11"</span> → tulisan digabung jadi
+                "11"<br>
+                > <span style="color:#0f0">✅ MAUNYA:</span> <span style="color:#b5cea8">1</span> + <span
+                    style="color:#b5cea8">1</span> = <span style="color:#b5cea8">2</span> → angka ditambah jadi
+                2<br><br>
+                > <span style="color:cyan">🎯 MISI:</span> Ubah tulisan "1" jadi angka 1!<br>
+                > <span style="color:#888">💡 Coba cari di Google: "javascript ubah tulisan jadi angka"</span><br>
+                <div style="margin-top:15px; border-top:1px dashed #333; padding-top:10px;">
+                    <span style="color:#c586c0">let</span> hasil =
+                    <input type="text" id="input-l2" class="code-input" placeholder="ketik di sini..."
+                        autocomplete="off" style="width:120px; display:inline-block;">
+                    (a) + b;
+                </div>
+                <div id="feedback-l2" style="margin-top:10px; font-size:0.9em;"></div>
+            </div>
+            <button class="btn" onclick="checkLevel2()">🚀 JALANKAN KODE</button>
+        </div>
+
+        <!-- ==================== LEVEL 3: LOGIC GATES ==================== -->
+        <div id="level-3" class="hidden">
+            <!-- INTRO PENJELASAN -->
+            <div id="level3-intro">
+                <div class="screen-display">
+                    > LEVEL 3: LOGIKA AND & OR<br><br>
+                    > <span style="color:yellow">📖 PELAJARI DULU:</span><br><br>
+                    > <span style="color:cyan">AND (∧)</span> = DUA-DUANYA harus BENAR<br>
+                    > Contoh: "Aku mau es krim <b>DAN</b> coklat"<br>
+                    > → Harus dapat DUA-DUANYA baru senang!<br><br>
+                    > <span style="color:cyan">OR (∨)</span> = SALAH SATU saja cukup<br>
+                    > Contoh: "Aku mau es krim <b>ATAU</b> coklat"<br>
+                    > → Dapat SATU saja sudah senang!<br><br>
+                    <div
+                        style="background:#1a1a1a; padding:10px; margin:10px 0; border-left:3px solid #0f0; font-size:0.9em;">
+                        <b>TABEL AND:</b><br>
+                        🔴=✅ 🟢=✅ → <span style="color:#0f0">BENAR</span><br>
+                        🔴=✅ 🟢=❌ → <span style="color:red">SALAH</span><br>
+                        🔴=❌ 🟢=✅ → <span style="color:red">SALAH</span><br>
+                        🔴=❌ 🟢=❌ → <span style="color:red">SALAH</span><br><br>
+                        <b>TABEL OR:</b><br>
+                        🔴=✅ 🟢=✅ → <span style="color:#0f0">BENAR</span><br>
+                        🔴=✅ 🟢=❌ → <span style="color:#0f0">BENAR</span><br>
+                        🔴=❌ 🟢=✅ → <span style="color:#0f0">BENAR</span><br>
+                        🔴=❌ 🟢=❌ → <span style="color:red">SALAH</span>
+                    </div>
+                </div>
+                <button class="btn" onclick="startBombPuzzle()">🚀 MULAI TANTANGAN!</button>
+            </div>
+
+            <!-- PUZZLE AREA -->
+            <div id="level3-puzzle" class="hidden">
+                <div id="timer">10:00</div>
+                <div class="sequence-indicator">SOAL: <span id="seq-num">1</span> / 8</div>
+
+                <div class="screen-display" id="bomb-screen">
+                    > MODE: <span id="logic-mode" style="color:cyan;">AND</span><br>
+                    > TARGET: <span id="target-result" style="color:yellow;">BENAR</span><br>
+                    > <span style="color:#888">Atur P dan Q agar hasilnya sesuai target!</span>
+                </div>
+
+                <div class="bomb-panel">
+                    <div class="switch-container">
+                        <span class="variable-label" style="color:#ff6b6b;">🔴 MERAH</span>
+                        <label class="switch">
+                            <input type="checkbox" id="switch-p" onchange="updateLabel('p'); showResult();">
+                            <span class="slider"></span>
+                        </label>
+                        <span id="label-p" class="state-label">MATI</span>
+                    </div>
+
+                    <div class="switch-container">
+                        <span class="variable-label" style="color:#69db7c;">🟢 HIJAU</span>
+                        <label class="switch">
+                            <input type="checkbox" id="switch-q" onchange="updateLabel('q'); showResult();">
+                            <span class="slider"></span>
+                        </label>
+                        <span id="label-q" class="state-label">MATI</span>
+                    </div>
+                </div>
+
+                <div id="result-display"
+                    style="margin-top:10px; padding:10px; background:#1a1a1a; text-align:center; font-size:1.1em;">
+                </div>
+
+                <button class="btn" style="background:#8b0000; border-color:red; color:white;" onclick="defuseStep()">✅
+                    CEK JAWABAN</button>
+            </div>
+        </div>
+
+        <!-- ==================== LEVEL 4: AL-QURAN ==================== -->
+        <div id="level-4" class="hidden">
+            <div class="screen-display" id="display-l4">
+                > LEVEL 4: KODE TERAKHIR<br><br>
+                > <span style="color:cyan; font-size:1.3em;">96:1</span><br>
+                > <span style="color:yellow;">Cari Tuhanmu.</span><br><br>
+                <div style="margin-top:15px; border-top:1px dashed #333; padding-top:10px;">
+                    <input type="text" id="input-l4" class="code-input" placeholder="..." autocomplete="off">
+                </div>
+                <div id="feedback-l4" style="margin-top:10px; font-size:0.9em;"></div>
+            </div>
+            <button class="btn" onclick="checkLevel4()">CEK JAWABAN</button>
+        </div>
+
+        <!-- ==================== LEVEL 5: ELSE IF ==================== -->
+        <div id="level-5" class="hidden">
+            <div class="screen-display" id="display-l5">
+                > LEVEL 5: KONDISI BERTINGKAT<br><br>
+                > <span style="color:yellow">📝 LIHAT KODE INI:</span><br>
+                <div style="background:#1a1a1a; padding:10px; margin:10px 0; border-left:3px solid #0f0;">
+                    <span style="color:#c586c0">if</span> (nilai >= 90) {<br>
+                    &nbsp;&nbsp;grade = "A";<br>
+                    } <span style="color:#ce9178">???</span> (nilai >= 80) {<br>
+                    &nbsp;&nbsp;grade = "B";<br>
+                    } <span style="color:#c586c0">else</span> {<br>
+                    &nbsp;&nbsp;grade = "C";<br>
+                    }
+                </div>
+                > <span style="color:cyan">🎯 MISI:</span> Apa kata yang menggantikan <span
+                    style="color:#ce9178">???</span> di JavaScript?<br>
+                > <span style="color:#888">💡 Petunjuk: Untuk mengecek kondisi lain setelah "if"</span><br>
+                <div style="margin-top:15px; border-top:1px dashed #333; padding-top:10px;">
+                    <input type="text" id="input-l5" class="code-input" placeholder="ketik jawaban..."
+                        autocomplete="off" style="width:150px; display:inline-block;">
+                </div>
+                <div id="feedback-l5" style="margin-top:10px; font-size:0.9em;"></div>
+            </div>
+            <button class="btn" onclick="checkLevel5()">🚀 CEK JAWABAN</button>
+        </div>
+
+        <!-- ==================== LEVEL 6: MODULUS ==================== -->
+        <div id="level-6" class="hidden">
+            <div class="screen-display" id="display-l6">
+                > LEVEL 6: SISA BAGI (MODULUS)<br><br>
+                > <span style="color:yellow">📝 APA ITU MODULUS (%)?</span><br>
+                > Modulus = sisa dari pembagian<br>
+                > Contoh: 7 % 3 = 1 (karena 7 ÷ 3 = 2 sisa <b>1</b>)<br><br>
+                > <span style="color:cyan">💡 RUMUS CARI BILANGAN GENAP:</span><br>
+                > Bilangan GENAP jika dibagi 2 sisanya <b>0</b><br>
+                > Rumus: <span style="color:#0f0">angka % 2 == 0</span><br><br>
+                <div
+                    style="background:#1a1a1a; padding:10px; margin:10px 0; border-left:3px solid #0f0; font-size:0.9em;">
+                    <b>Contoh GENAP:</b> 2, 4, 6, 8...<br>
+                    2 % 2 = 0 ✅ | 4 % 2 = 0 ✅ | 6 % 2 = 0 ✅
+                </div>
+                > <span style="color:yellow">🎯 MISI:</span> Tulis rumus untuk cari bilangan <b>GANJIL</b>!<br>
+                > <span style="color:#888">(Petunjuk: ganjil sisanya bukan 0...)</span><br>
+                <div style="margin-top:15px; border-top:1px dashed #333; padding-top:10px;">
+                    angka <input type="text" id="input-l6" class="code-input" placeholder="% ? == ?" autocomplete="off"
+                        style="width:150px; display:inline-block;" oninput="showModulusResult()">
+                </div>
+                <div id="modulus-result" style="margin-top:10px; padding:10px; background:#1a1a1a; font-size:0.9em;">
+                </div>
+                <div id="feedback-l6" style="margin-top:10px; font-size:0.9em;"></div>
+            </div>
+            <button class="btn" onclick="checkLevel6()">🚀 CEK JAWABAN</button>
+        </div>
+
+        <!-- ==================== LEVEL 7: BUKU ==================== -->
+        <div id="level-7" class="hidden">
+            <div class="screen-display" id="display-l7">
+                > LEVEL 7: KODE TERAKHIR<br><br>
+                > <span style="color:cyan; font-style:italic; font-size:1.2em;">"Maybe life is worth living
+                    again."</span><br><br>
+                > <span style="color:#888">Cari halaman itu.</span><br>
+                <div style="margin-top:15px; border-top:1px dashed #333; padding-top:10px;">
+                    <input type="text" id="input-l7" class="code-input" placeholder="..." autocomplete="off"
+                        style="width:100px; display:inline-block;">
+                </div>
+                <div id="feedback-l7" style="margin-top:10px; font-size:0.9em;"></div>
+            </div>
+            <button class="btn" onclick="checkLevel7()">CEK JAWABAN</button>
+        </div>
+
+        <!-- ==================== LEVEL 8: RAY BRADBURY ==================== -->
+        <div id="level-8" class="hidden">
+            <div class="screen-display" id="display-l8">
+                > LEVEL 8: TANTANGAN TERAKHIR<br><br>
+                > <span style="color:cyan">Ray Bradbury, wasting time.</span><br><br>
+                > <span style="color:#888">Temukan kutipan itu dan ketik secara PERSIS.</span><br>
+                <div style="margin-top:15px; border-top:1px dashed #333; padding-top:10px;">
+                    <textarea id="input-l8" class="code-input" placeholder="Ketik kutipan di sini..." autocomplete="off"
+                        style="width:100%; height:80px; resize:none;"></textarea>
+                </div>
+                <div id="feedback-l8" style="margin-top:10px; font-size:0.9em;"></div>
+            </div>
+            <button class="btn" onclick="checkLevel8()">CEK JAWABAN</button>
+        </div>
+
+        <!-- ==================== LEVEL FINAL ==================== -->
+        <div id="level-final" class="hidden">
+            <div id="final-congrats">
+                <h1 style="color:yellow;">🎉 BOMB DEFUSED!</h1>
+                <div class="screen-display" style="text-align:center;">
+                    <p>Selamat Tahun Baru 2025!</p>
+                    <hr>
+                    <p>LOKASI HADIAH UTAMA:</p>
+                    <h2>DI BELAKANG TELEVISI</h2>
+                    <hr>
+                    <p style="color:#888;">Masukkan namamu untuk pesan spesial:</p>
+                    <input type="text" id="input-name" class="code-input" placeholder="Nama kamu..." autocomplete="off"
+                        style="text-align:center;">
+                    <button class="btn" onclick="showPersonalMessage()" style="margin-top:10px;">🌟 LIHAT PESAN</button>
+                </div>
+            </div>
+            <div id="final-message" class="hidden">
+                <div class="screen-display" style="text-align:center;">
+                    <h2 style="color:yellow;">Untuk <span id="user-name"></span>,</h2>
+                    <div id="personal-message" style="margin-top:15px; line-height:1.6;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== LEVEL 1 LOGIC ====================
+        const hintMessage = "> TIPS: Seorang hacker menyimpan rahasia di 'kepala' program. \n> COBA: Klik kanan → 'Lihat Sumber Halaman' (View Page Source).\n> Cari tag META yang mencurigakan!";
+        let hintShown = false;
+
+        function showHint() {
+            if (hintShown) return;
+            hintShown = true;
+
+            const hintArea = document.getElementById("hint-area");
+            let i = 0;
+            const speed = 25;
+
+            function typeWriter() {
+                if (i < hintMessage.length) {
+                    if (hintMessage.charAt(i) === '\n') {
+                        hintArea.innerHTML += "<br>";
+                    } else {
+                        hintArea.innerHTML += hintMessage.charAt(i);
+                    }
+                    i++;
+                    setTimeout(typeWriter, speed);
+                } else {
+                    // Setelah hint selesai, tampilkan input jawaban
+                    setTimeout(() => {
+                        document.getElementById('level1-input').classList.remove('hidden');
+                        document.getElementById('input-l1').focus();
+                    }, 500);
+                }
+            }
+            typeWriter();
+        }
+
+        function checkLevel1() {
+            let rawInput = document.getElementById('input-l1').value;
+            let val = rawInput.trim().toLowerCase();
+            let feedback = document.getElementById('feedback-l1');
+
+            // Jawaban yang diterima: refleksi, reflection, cerminan
+            const correctAnswers = ['refleksi', 'reflection', 'cerminan', 'pantulan'];
+
+            if (correctAnswers.includes(val)) {
+                feedback.innerHTML = "> ✅ BENAR! Jawabannya adalah REFLEKSI!<br>> Membuka Level 2...";
+                feedback.style.color = "#0f0";
+                document.getElementById('input-l1').disabled = true;
+
+                setTimeout(() => {
+                    document.getElementById('level-1').classList.add('hidden');
+                    document.getElementById('level-2').classList.remove('hidden');
+                    document.getElementById('input-l2').focus();
+                }, 2000);
+            } else if (val === '') {
+                feedback.innerHTML = "> ❌ Tulis jawabanmu dulu!";
+                feedback.style.color = "yellow";
+            } else {
+                feedback.innerHTML = "> ❌ Salah! Baca lagi riddle di kertas itu...";
+                feedback.style.color = "red";
+            }
+        }
+
+        // Enter shortcut Level 1
+        document.getElementById("input-l1").addEventListener("keypress", function (event) {
+            if (event.key === "Enter") checkLevel1();
+        });
+
+        // ==================== LEVEL 2 LOGIC ====================
+        function checkLevel2() {
+            let rawInput = document.getElementById('input-l2').value;
+            let val = rawInput.trim().replace(/[\(\)]/g, '');
+
+            let feedback = document.getElementById('feedback-l2');
+            let display = document.getElementById('display-l2');
+
+            if (val === 'parseInt' || val === 'Number') {
+                feedback.innerHTML = `> EXECUTING: ${val}("1") + 1<br>> RESULT: 2 ✅<br><span style="color:#0f0">> BERHASIL! Membuka Level 3...</span>`;
+                feedback.style.color = "#fff";
+                display.style.borderColor = "#0f0";
+
+                document.getElementById('input-l2').disabled = true;
+
+                setTimeout(() => {
+                    document.getElementById('level-2').classList.add('hidden');
+                    startBombLevel();
+                }, 2000);
+
+            } else if (val.toLowerCase() === 'parseint') {
+                feedback.innerHTML = `> ⚠️ Hampir benar!<br>> JavaScript itu "Case Sensitive" (huruf besar-kecil penting).<br>> Coba huruf 'I' yang besar: parseInt`;
+                feedback.style.color = "yellow";
+                display.style.borderColor = "yellow";
+
+            } else {
+                feedback.innerHTML = `> ❌ Fungsi '${val}' tidak dikenal.<br>> Coba cari di Google: "javascript ubah tulisan jadi angka"`;
+                feedback.style.color = "red";
+                display.style.borderColor = "red";
+            }
+        }
+
+        // Enter shortcut Level 2
+        document.getElementById("input-l2").addEventListener("keypress", function (event) {
+            if (event.key === "Enter") checkLevel2();
+        });
+
+        // ==================== LEVEL 3 LOGIC ====================
+        // Urutan yang konsisten: TT, TF, FT, FF untuk AND, lalu TT, TF, FT, FF untuk OR
+        const bombSequence = [
+            { mode: "AND", target: true, reqP: true, reqQ: true },   // 1: P=T Q=T -> TRUE
+            { mode: "AND", target: false, reqP: true, reqQ: false }, // 2: P=T Q=F -> FALSE
+            { mode: "AND", target: false, reqP: false, reqQ: true }, // 3: P=F Q=T -> FALSE
+            { mode: "AND", target: false, reqP: false, reqQ: false },// 4: P=F Q=F -> FALSE
+            { mode: "OR", target: true, reqP: true, reqQ: true },    // 5: P=T Q=T -> TRUE
+            { mode: "OR", target: true, reqP: true, reqQ: false },   // 6: P=T Q=F -> TRUE
+            { mode: "OR", target: true, reqP: false, reqQ: true },   // 7: P=F Q=T -> TRUE
+            { mode: "OR", target: false, reqP: false, reqQ: false }  // 8: P=F Q=F -> FALSE
+        ];
+        let currentStep = 0;
+        let timerInterval;
+
+        function startBombPuzzle() {
+            document.getElementById('level3-intro').classList.add('hidden');
+            document.getElementById('level3-puzzle').classList.remove('hidden');
+            startTimer();
+            updateBombDisplay();
+        }
+
+        function startBombLevel() {
+            document.getElementById('level-3').classList.remove('hidden');
+        }
+
+        function startTimer() {
+            let time = 600; // 10 menit
+            timerInterval = setInterval(() => {
+                time--;
+                let m = Math.floor(time / 60);
+                let s = time % 60;
+                document.getElementById('timer').innerText = `${m}:${s < 10 ? '0' + s : s}`;
+                if (time <= 0) {
+                    clearInterval(timerInterval);
+                    alert("💥 BOOM! Refresh halaman untuk ulang.");
+                    location.reload();
+                }
+            }, 1000);
+        }
+
+        function updateLabel(v) {
+            let isChecked = document.getElementById(`switch-${v}`).checked;
+            let label = document.getElementById(`label-${v}`);
+            label.innerText = isChecked ? "NYALA" : "MATI";
+            label.style.color = isChecked ? "#2196F3" : "#aaa";
+        }
+
+        function showResult() {
+            let p = document.getElementById('switch-p').checked;
+            let q = document.getElementById('switch-q').checked;
+            let mode = bombSequence[currentStep].mode;
+            let result;
+
+            if (mode === 'AND') {
+                result = p && q;
+            } else {
+                result = p || q;
+            }
+
+            let resultDiv = document.getElementById('result-display');
+            let pStatus = p ? '🔴 NYALA' : '🔴 MATI';
+            let qStatus = q ? '🟢 NYALA' : '🟢 MATI';
+            let resultText = result ? '<span style="color:#0f0">BENAR</span>' : '<span style="color:red">SALAH</span>';
+
+            resultDiv.innerHTML = `${pStatus} ${mode} ${qStatus} = ${resultText}`;
+        }
+
+        function updateBombDisplay() {
+            let stepData = bombSequence[currentStep];
+            document.getElementById('seq-num').innerText = currentStep + 1;
+            document.getElementById('logic-mode').innerText = stepData.mode;
+            document.getElementById('target-result').innerText = stepData.target ? "BENAR" : "SALAH";
+
+            document.getElementById('switch-p').checked = false;
+            document.getElementById('switch-q').checked = false;
+            updateLabel('p');
+            updateLabel('q');
+            document.getElementById('result-display').innerHTML = '';
+        }
+
+        function defuseStep() {
+            let userP = document.getElementById('switch-p').checked;
+            let userQ = document.getElementById('switch-q').checked;
+            let correctP = bombSequence[currentStep].reqP;
+            let correctQ = bombSequence[currentStep].reqQ;
+
+            let screen = document.getElementById('bomb-screen');
+
+            if (userP === correctP && userQ === correctQ) {
+                currentStep++;
+                if (currentStep >= bombSequence.length) {
+                    clearInterval(timerInterval);
+                    document.getElementById('level-3').classList.add('hidden');
+                    document.getElementById('level-4').classList.remove('hidden');
+                    document.getElementById('input-l4').focus();
+                } else {
+                    updateBombDisplay();
+                }
+            } else {
+                screen.classList.add('shake-screen');
+                screen.innerHTML = "> ❌ SALAH!<br>> Reset ke awal...";
+                screen.style.borderColor = "red";
+                screen.style.color = "red";
+
+                setTimeout(() => {
+                    screen.classList.remove('shake-screen');
+                    screen.style.borderColor = "#555";
+                    screen.style.color = "#0f0";
+
+                    currentStep = 0;
+                    updateBombDisplay();
+                    alert("⚠️ URUTAN SALAH! Kembali ke langkah 1.");
+                }, 1500);
+            }
+        }
+
+        // ==================== LEVEL 4 LOGIC ====================
+        function checkLevel4() {
+            let rawInput = document.getElementById('input-l4').value;
+            let val = rawInput.trim().toLowerCase();
+            let feedback = document.getElementById('feedback-l4');
+            let display = document.getElementById('display-l4');
+
+            // Jawaban yang diterima: iqra, baca, اقرأ
+            const correctAnswers = ['iqra', 'iqro', 'baca', 'read', 'اقرأ'];
+
+            if (correctAnswers.includes(val)) {
+                feedback.innerHTML = "> ✅ BENAR! Jawabannya adalah IQRA (Bacalah)!<br>> Bom berhasil dinonaktifkan!";
+                feedback.style.color = "#0f0";
+                display.style.borderColor = "#0f0";
+                document.getElementById('input-l4').disabled = true;
+
+                setTimeout(() => {
+                    document.getElementById('level-4').classList.add('hidden');
+                    document.getElementById('level-5').classList.remove('hidden');
+                    document.getElementById('input-l5').focus();
+                }, 2000);
+            } else if (val === '') {
+                feedback.innerHTML = "> ❌ Tulis jawabanmu dulu!";
+                feedback.style.color = "yellow";
+            } else {
+                feedback.innerHTML = "> ❌ Salah! Buka Al-Quran Surah 96 ayat 1...";
+                feedback.style.color = "red";
+                display.style.borderColor = "red";
+            }
+        }
+
+        // Enter shortcut Level 4
+        document.getElementById("input-l4").addEventListener("keypress", function (event) {
+            if (event.key === "Enter") checkLevel4();
+        });
+
+        // ==================== LEVEL 5 LOGIC ====================
+        function checkLevel5() {
+            let rawInput = document.getElementById('input-l5').value;
+            let val = rawInput.trim().toLowerCase().replace(/\s+/g, ' ');
+            let feedback = document.getElementById('feedback-l5');
+            let display = document.getElementById('display-l5');
+
+            // Jawaban yang diterima: else if
+            const correctAnswers = ['else if', 'elseif'];
+
+            if (correctAnswers.includes(val)) {
+                feedback.innerHTML = "> ✅ BENAR! Jawabannya adalah ELSE IF!<br>> Bom berhasil dinonaktifkan sepenuhnya!";
+                feedback.style.color = "#0f0";
+                display.style.borderColor = "#0f0";
+                document.getElementById('input-l5').disabled = true;
+
+                setTimeout(() => {
+                    document.getElementById('level-5').classList.add('hidden');
+                    document.getElementById('level-6').classList.remove('hidden');
+                    document.getElementById('input-l6').focus();
+                }, 2000);
+            } else if (val === 'elif') {
+                feedback.innerHTML = "> ⚠️ Hampir benar!<br>> 'elif' adalah untuk Python.<br>> Di JavaScript kita pakai dua kata...";
+                feedback.style.color = "yellow";
+                display.style.borderColor = "yellow";
+            } else if (val === '') {
+                feedback.innerHTML = "> ❌ Tulis jawabanmu dulu!";
+                feedback.style.color = "yellow";
+            } else {
+                feedback.innerHTML = "> ❌ Salah! Coba cari: 'javascript kondisi bertingkat'";
+                feedback.style.color = "red";
+                display.style.borderColor = "red";
+            }
+        }
+
+        // Enter shortcut Level 5
+        document.getElementById("input-l5").addEventListener("keypress", function (event) {
+            if (event.key === "Enter") checkLevel5();
+        });
+
+        // ==================== LEVEL 6 LOGIC (MODULUS) ====================
+        function checkLevel6() {
+            let rawInput = document.getElementById('input-l6').value;
+            // Bersihkan input: hapus spasi, lowercase
+            let val = rawInput.trim().replace(/\s+/g, '').toLowerCase();
+            let feedback = document.getElementById('feedback-l6');
+            let display = document.getElementById('display-l6');
+
+            // Jawaban yang diterima: % 2 == 1 atau %2==1 atau variasi lainnya
+            const correctAnswers = ['%2==1', '%2===1', '%2=1', '%2!=0', '%2!==0'];
+
+            if (correctAnswers.includes(val)) {
+                feedback.innerHTML = "> ✅ BENAR! Rumus bilangan ganjil adalah:<br>> angka % 2 == 1<br>> (karena ganjil dibagi 2 sisanya 1)";
+                feedback.style.color = "#0f0";
+                display.style.borderColor = "#0f0";
+                document.getElementById('input-l6').disabled = true;
+
+                setTimeout(() => {
+                    document.getElementById('level-6').classList.add('hidden');
+                    document.getElementById('level-7').classList.remove('hidden');
+                    document.getElementById('input-l7').focus();
+                }, 2500);
+            } else if (val === '') {
+                feedback.innerHTML = "> ❌ Tulis jawabanmu dulu!";
+                feedback.style.color = "yellow";
+            } else if (val === '%2==0' || val === '%2===0') {
+                feedback.innerHTML = "> ⚠️ Itu rumus untuk GENAP!<br>> Untuk GANJIL, sisanya harus 1, bukan 0";
+                feedback.style.color = "yellow";
+                display.style.borderColor = "yellow";
+            } else {
+                feedback.innerHTML = "> ❌ Belum tepat! Ingat: ganjil sisanya 1 saat dibagi 2";
+                feedback.style.color = "red";
+                display.style.borderColor = "red";
+            }
+        }
+
+        // Enter shortcut Level 6
+        document.getElementById("input-l6").addEventListener("keypress", function (event) {
+            if (event.key === "Enter") checkLevel6();
+        });
+
+        // Fungsi untuk menampilkan hasil modulus secara live
+        function showModulusResult() {
+            let input = document.getElementById('input-l6').value.trim().replace(/\s+/g, '');
+            let resultDiv = document.getElementById('modulus-result');
+
+            if (input === '') {
+                resultDiv.innerHTML = '';
+                return;
+            }
+
+            // Cek apakah input mengandung pattern yang valid
+            let match = input.match(/^%(\d+)(==|===|!=|!==)(\d+)$/);
+            if (match) {
+                let divisor = parseInt(match[1]);
+                let operator = match[2];
+                let expected = parseInt(match[3]);
+
+                let results = [];
+                for (let i = 1; i <= 10; i++) {
+                    let remainder = i % divisor;
+                    let passes = (operator === '==' || operator === '===') ? (remainder === expected) : (remainder !== expected);
+                    if (passes) {
+                        results.push(i);
+                    }
+                }
+                resultDiv.innerHTML = `<b>Hasil rumus "angka ${input}":</b><br>` +
+                    (results.length > 0 ? results.join(', ') + '...' : 'Tidak ada hasil');
+            } else {
+                resultDiv.innerHTML = '<span style="color:#888">Ketik rumus: % [angka] == [angka]</span>';
+            }
+        }
+
+        // ==================== LEVEL 7 LOGIC (BUKU) ====================
+        function checkLevel7() {
+            let rawInput = document.getElementById('input-l7').value;
+            let val = rawInput.trim();
+            let feedback = document.getElementById('feedback-l7');
+            let display = document.getElementById('display-l7');
+
+            // Jawaban yang diterima: 208
+            if (val === '208') {
+                feedback.innerHTML = "> ✅ BENAR! Halaman 208!";
+                feedback.style.color = "#0f0";
+                display.style.borderColor = "#0f0";
+                document.getElementById('input-l7').disabled = true;
+
+                setTimeout(() => {
+                    document.getElementById('level-7').classList.add('hidden');
+                    document.getElementById('level-8').classList.remove('hidden');
+                    document.getElementById('input-l8').focus();
+                }, 2000);
+            } else if (val === '') {
+                feedback.innerHTML = "> ❌ Tulis jawabanmu dulu!";
+                feedback.style.color = "yellow";
+            } else {
+                feedback.innerHTML = "> ❌ Salah! Cari kutipan itu di buku...";
+                feedback.style.color = "red";
+                display.style.borderColor = "red";
+            }
+        }
+
+        // Enter shortcut Level 7
+        document.getElementById("input-l7").addEventListener("keypress", function (event) {
+            if (event.key === "Enter") checkLevel7();
+        });
+
+        // ==================== LEVEL 8 LOGIC (RAY BRADBURY) ====================
+        function checkLevel8() {
+            let rawInput = document.getElementById('input-l8').value;
+            let val = rawInput.trim();
+            let feedback = document.getElementById('feedback-l8');
+            let display = document.getElementById('display-l8');
+
+            // Jawaban yang benar
+            const correctAnswer = "Video games are a waste of time for men with nothing else to do. Real brains don't do that. On occasion? Sure. As relaxation? Great. But not full time";
+
+            if (val === correctAnswer) {
+                feedback.innerHTML = "> ✅ BENAR! Kutipan Ray Bradbury!<br>> BOM BERHASIL DINONAKTIFKAN SEPENUHNYA!";
+                feedback.style.color = "#0f0";
+                display.style.borderColor = "#0f0";
+                document.getElementById('input-l8').disabled = true;
+
+                setTimeout(() => {
+                    document.getElementById('level-8').classList.add('hidden');
+                    document.getElementById('level-final').classList.remove('hidden');
+                }, 2000);
+            } else if (val === '') {
+                feedback.innerHTML = "> ❌ Ketik kutipan dulu!";
+                feedback.style.color = "yellow";
+            } else {
+                feedback.innerHTML = "> ❌ Belum tepat! Harus PERSIS sama dengan kutipan aslinya.";
+                feedback.style.color = "red";
+                display.style.borderColor = "red";
+            }
+        }
+
+        // ==================== FINAL: PERSONAL MESSAGE ====================
+        function showPersonalMessage() {
+            let name = document.getElementById('input-name').value.trim();
+            if (name === '') {
+                alert('Masukkan namamu dulu!');
+                return;
+            }
+
+            document.getElementById('user-name').innerText = name;
+
+            let message = '';
+            let nameLower = name.toLowerCase();
+
+            // Pesan untuk Nesha/Eca
+            if (nameLower === 'nesha' || nameLower === 'eca') {
+                message = `
+                    Terima kasih <b>${name}</b> sudah bermain! 🎮✨<br><br>
+                    <div style="text-align:left; line-height:1.8;">
+                    Anak ku tersayang, <b>Nesha</b>, 💕<br><br>
+                    Mama menulis ini bukan untuk menggurui, tapi karena kalian adalah <b>harta paling berharga</b> yang mama miliki. 💎 Melihat kalian tumbuh dewasa adalah kebahagiaan terbesar, dan mama ingin kalian memiliki "bekal" terbaik untuk menjalani hidup yang indah ini. 🌈<br><br>
+                    <b>Untuk Kakak Eca</b> 👦<br>
+                    Di usiamu yang ke-15, kamu sedang berproses menjadi seorang <b>Laki-laki</b>. 💪 Eca tauk: kekuatan sejati seorang laki-laki bukan pada kerasnya suara, tapi pada <b>kelembutan hatinya</b> dalam menerima masukan. ❤️<br><br>
+                    Banyak hal yang terabaikan dengan sholat mu. Anggaplah sholat bukan sebagai beban, tapi sebagai <b>waktu istirahatmu</b> dari penatnya dunia. 🕌 Ia adalah cara kita "mengisi ulang" ketenangan jiwa. ✨<br><br>
+                    Juga jangan lupa, Saat kita membantu orang lain tanpa diminta, sebenarnya kita sedang <b>memuliakan diri sendiri</b>. 🤝 Kebaikan yang kamu tanam hari ini akan menjadi pelindungmu di masa depan. 🌱<br><br>
+                    Yang paling utama, jangan melihat kritik sebagai serangan, tapi sebagai <b>cermin</b>. 🪞 Cermin memang kadang menunjukkan bagian wajah kita yang kusam, tapi tujuannya agar kita bisa membersihkannya dan <b>tampil lebih hebat lagi</b>. ⭐<br><br>
+                    <span style="color:#ff6b6b; font-size:1.2em;"><b>Love you Eca… 💗</b></span><br><br>
+                    🎁 <b>Klaim hadiahmu dengan memeluk mama.</b> 🤗
+                    </div>
+                `;
+            }
+            // Pesan untuk Ayi/Albakhi
+            else if (nameLower === 'ayi' || nameLower === 'albakhi') {
+                message = `
+                    Terima kasih <b>${name}</b> sudah bermain! 🎮✨<br><br>
+                    <div style="text-align:left; line-height:1.8;">
+                    Anak ku tersayang, <b>Albakhi</b>, 💕<br><br>
+                    Mama menulis ini bukan untuk menggurui, tapi karena kalian adalah <b>harta paling berharga</b> yang mama miliki. 💎 Melihat kalian tumbuh dewasa adalah kebahagiaan terbesar, dan mama ingin kalian memiliki "bekal" terbaik untuk menjalani hidup yang indah ini. 🌈<br><br>
+                    Terima kasih, Sayang, atas <b>tangan ringanmu</b> yang selalu siap membantu. 🤲 Ayi luar biasa. ⭐ Tapi, ada satu hal yang ingin mama ingatkan.<br><br>
+                    Dunia di dalam layar ponselmu memang sangat menarik, tapi ingatlah bahwa dunia yang nyata—<b>tatapan mata mama dan Kakak</b>—jauh lebih berharga. 👀💝 Jangan biarkan layar kecil itu mencuri waktu-waktu emasmu untuk menciptakan <b>kenangan bersama</b> orang-orang yang mencintaimu secara nyata. 📱❌<br><br>
+                    Jangan abaikan <b>Sholat dan mengaji</b> mu nak ya…. 🕌📖 Itu akan membuat hatimu jauh lebih <b>tenang dan Bahagia</b>. 😊✨<br><br>
+                    <span style="color:#ff6b6b; font-size:1.2em;"><b>Mama Sayang Ayi… 💗</b></span><br><br>
+                    🎁 <b>Klaim hadiahmu dengan memeluk mama.</b> 🤗
+                    </div>
+                `;
+            }
+            // Pesan default
+            else {
+                message = `
+                    Terima kasih <b>${name}</b> sudah bermain! 🎮✨<br><br>
+                    Selamat Tahun Baru 2025! 🎉🎊<br><br>
+                    Semoga tahun ini penuh dengan kebahagiaan, kesuksesan, dan berkah. 🌟<br><br>
+                    � <b>Jangan lupa ambil hadiahmu di belakang televisi!</b> 📺
+                `;
+            }
+
+            document.getElementById('personal-message').innerHTML = message;
+            document.getElementById('final-congrats').classList.add('hidden');
+            document.getElementById('final-message').classList.remove('hidden');
+
+            // Mulai efek petasan!
+            launchFireworks();
+        }
+
+        // ==================== EFEK PETASAN/CONFETTI ====================
+        function launchFireworks() {
+            const container = document.createElement('div');
+            container.className = 'fireworks-container';
+            container.id = 'fireworks';
+            document.body.appendChild(container);
+
+            const colors = ['#ff0', '#f0f', '#0ff', '#f00', '#0f0', '#ff6b6b', '#ffd93d', '#6bcf7f', '#4facfe'];
+
+            // Buat confetti
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    createConfetti(container, colors);
+                }, i * 50);
+            }
+
+            // Buat petasan
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    createFirework(container, colors);
+                }, i * 300);
+            }
+
+            // Hapus container setelah 8 detik
+            setTimeout(() => {
+                container.remove();
+            }, 8000);
+        }
+
+        function createConfetti(container, colors) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            confetti.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+
+            // Bentuk random: kotak, bulat, atau segitiga
+            const shapes = ['50%', '0%', '50% 0 50% 50%'];
+            confetti.style.borderRadius = shapes[Math.floor(Math.random() * shapes.length)];
+
+            container.appendChild(confetti);
+
+            setTimeout(() => confetti.remove(), 5000);
+        }
+
+        function createFirework(container, colors) {
+            const x = Math.random() * 80 + 10; // 10-90%
+            const y = Math.random() * 30 + 10; // 10-40%
+            const color = colors[Math.floor(Math.random() * colors.length)];
+
+            // Buat ledakan
+            for (let i = 0; i < 20; i++) {
+                const spark = document.createElement('div');
+                spark.className = 'spark';
+                spark.style.left = x + '%';
+                spark.style.top = y + '%';
+                spark.style.backgroundColor = color;
+                spark.style.boxShadow = `0 0 6px ${color}, 0 0 10px ${color}`;
+
+                const angle = (i / 20) * 360;
+                const distance = 50 + Math.random() * 50;
+                const tx = Math.cos(angle * Math.PI / 180) * distance;
+                const ty = Math.sin(angle * Math.PI / 180) * distance;
+
+                spark.style.setProperty('--tx', tx + 'px');
+                spark.style.setProperty('--ty', ty + 'px');
+
+                container.appendChild(spark);
+
+                setTimeout(() => spark.remove(), 1500);
+            }
+        }
+    </script>
+</body>
+
+</html>
